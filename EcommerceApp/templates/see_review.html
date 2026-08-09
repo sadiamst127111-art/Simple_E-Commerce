@@ -1,0 +1,25 @@
+{% extends 'master/base.html' %}
+
+
+{% block bodyContent %}
+
+
+    {% for review in review_data %}
+    <h1 class="py-3">Reviews for {{review.product.product_name}}</h1>
+    
+        <div class="card mb-3" style="max-width: 540px;">
+            <div class="row g-0">            
+                <div class="col-md-12">
+                    <div class="card-body">
+                        <h5 class="card-title"><strong>Ratings: </strong>{{review.rating}}</h5>
+                        <p class="card-text"><strong>Customer: </strong>{{review.customer.name}}</p>
+                        <p class="card-text"><strong>Review: </strong>{{review.review}}</p>
+                        <p class="card-text"><small class="text-body-secondary">Last updated 3 mins ago</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>    
+    
+    {% endfor %}
+
+{% endblock bodyContent %}

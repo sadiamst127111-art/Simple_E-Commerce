@@ -1,0 +1,46 @@
+{% extends 'master/base.html' %}
+
+{% block bodyContent %}
+
+    <h1 class="py-3">Order History</h1>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>SL</th>
+                <th>Image</th>
+                <th>Product Name</th>
+                <th>Seller</th>
+                <th>Quantity</th>
+                <th>Payment Method</th>
+                <th>Payment Status</th>
+                <th>Order at</th>
+                <th>Order Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            {% for each_order in orders %}
+                <tr>
+                    <td>{{forloop.counter}}</td>
+                    <td>
+                        <img src="{{each_order.product.product_image.url}}" alt="" width="70px">
+                    </td>
+                    <td>{{each_order.product.product_name}}</td>
+                    <td>{{each_order.product.user.store_name}}</td>
+                    <td>{{each_order.quantity}}</td>
+                    <td>{{each_order.payment_method}}</td>
+                    <td>{{each_order.payment_status}}</td>
+                    <td>{{each_order.created_at}}</td>
+                    <td>{{each_order.order_status}}</td>
+                    <td>
+                        <a href="{% url 'update_order' each_order.id %}" class="btn btn-primary">Edit</a>
+                    </td>
+                </tr>
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+{% endblock bodyContent %}

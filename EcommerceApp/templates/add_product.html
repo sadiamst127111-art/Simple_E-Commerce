@@ -1,0 +1,18 @@
+{% extends 'master/base.html' %}
+
+{% load crispy_forms_tags %}
+
+{% block bodyContent %}
+    <h1 class="py-3">Add Product</h1>
+
+    <form action="" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {{form_data | crispy}}
+
+        <button type="submit" class="btn btn-primary">Add product</button>
+        <br>
+        <a href="{% url 'dashboard' %}" class="btn btn-warning">Discard</a>
+    </form>
+
+{% endblock %}

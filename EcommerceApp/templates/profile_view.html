@@ -1,0 +1,60 @@
+{% extends 'master/base.html' %}
+
+{% block bodyContent %}
+
+    <h1 class="py-3">Profile Information</h1>
+
+
+    {% if request.user.user_type == 'Admin' %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title py-2 fs-3"><strong>Profile Username:</strong> {{request.user.username}}</h5>
+                <p class="card-text fs-5"><strong>Full Name:</strong> {{user_data.name}}</p>
+                <p class="card-text fs-5"><strong>Store Name:</strong> {{user_data.store_name}}</p>
+                <p class="card-text fs-5"><strong>Store Address:</strong> {{user_data.store_address}}</p>
+                <p class="card-text fs-5"><strong>Phone:</strong> {{user_data.phone}}</p>
+
+                <div class="row g-3">
+                    <div class="col-auto">
+                        <a href="{% url 'profile_update' %}" class="btn btn-primary">Update Profile</a>
+                    </div>
+                    <div class="col-auto">
+                        <a href="{% url 'add_product' %}" class="btn btn-success">Add Product</a>
+                    </div>
+                    <div class="col-auto">
+                        <a href="{% url 'all_orders' %}" class="btn btn-warning">All Orders</a>
+                    </div>
+                    {% comment %} <div class="col-auto">
+                        <a href="{% url 'create_job' %}" class="btn btn-success">Create Job</a>
+                    </div>
+                    <div class="col-auto">
+                        <a href="{% url 'display_job' %}" class="btn btn-warning">My Created Jobs</a>
+                    </div> {% endcomment %}
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if request.user.user_type == 'Customer' %}
+        <div class="card mb-3">
+            <div class="card-body">
+                <h5 class="card-title py-2 fs-3"><strong>Profile Username:</strong> {{request.user.username}}</h5>
+                <p class="card-text fs-5"><strong>Full Name:</strong> {{user_data.name}}</p>
+                <p class="card-text fs-5"><strong>Address:</strong> {{user_data.address}}</p>
+                <p class="card-text fs-5"><strong>Phone:</strong> {{user_data.phone}}</p>
+
+                <div class="row g-3">
+                    <div class="col-auto">
+                        <a href="{% url 'profile_update' %}" class="btn btn-primary">Update Profile</a>
+                    </div>
+                    
+                    <div class="col-auto">
+                        <a href="{% url 'my_orders' %}" class="btn btn-warning">My Orders</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+
+{% endblock bodyContent %}
